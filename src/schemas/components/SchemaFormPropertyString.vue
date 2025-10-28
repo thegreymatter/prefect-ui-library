@@ -7,6 +7,7 @@
   import { computed } from 'vue'
   import SchemaFormPropertyDate from '@/schemas/components/SchemaFormPropertyDate.vue'
   import SchemaFormPropertyDateTime from '@/schemas/components/SchemaFormPropertyDateTime.vue'
+  import SchemaFormPropertyFile from '@/schemas/components/SchemaFormPropertyFile.vue'
   import { useSchemaProperty } from '@/schemas/compositions/useSchemaProperty'
   import { SchemaProperty } from '@/schemas/types/schema'
   import { isString, withProps } from '@/utilities'
@@ -26,6 +27,13 @@
 
   const input = computed(() => {
     const { format, enum: stringEnum } = property.value
+
+    if (format === 'base64' || format === 'binary') {
+      return withProps(SchemaFormPropertyFile, {
+        value: props.value,
+        'onUpdate:value': update,
+      })
+    }
 
     if (format === 'date') {
       return withProps(SchemaFormPropertyDate, {

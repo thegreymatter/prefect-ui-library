@@ -30,6 +30,8 @@ export const { values: schemaStringFormat, isValue: isSchemaStringFormat } = cre
   'date-time',
   'password',
   'json-string',
+  'base64',
+  'binary',
 ])
 
 export type SchemaStringFormat = typeof schemaStringFormat[number]
